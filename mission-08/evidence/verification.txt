@@ -1,0 +1,254 @@
+UTC: 2026-11-29T10:02:15.171133+00:00
+Python: 3.12.10
+All models, priors and rollout answers in these tests are synthetic.
+
+$ python rewoo_planner.py
+=== Subsystem 08 (Part 1): ReWOO DAG Planner & Token Profiler Verification ===
+Parsed Steps (4): ['#E1', '#E2', '#E3', '#E4']
+Topological Parallel Execution Levels: [['#E1', '#E2'], ['#E3'], ['#E4']]
+  #E1 -> XRayFlux(Cygnus_X1_Corona_Sector_08)=4.2e37_erg/s
+  #E2 -> IonDensity(Veil_Nebula_Shock_Front)=14.8_cm^-3
+  #E3 -> DeltaV(flux=XRayFlux(Cygnus_X1_Corona_Sector_08)=4.2e37_erg/s, density=IonDensity(Veil_Nebula_Shock_Front)=14.8_cm^-3)=18.4_km/s
+  #E4 -> HarmonicLock(vector=DeltaV(flux=XRayFlux(Cygnus_X1_Corona_Sector_08)=4.2e37_erg/s, density=IonDensity(Veil_Nebula_Shock_Front)=14.8_cm^-3)=18.4_km/s)=STABLE
+
+--- ReAct vs. ReWOO Cumulative Input Token Benchmark (L0=1200, L_step=120, L_obs=280) ---
+  K=3 tools | ReAct=  4800 tok | ReWOO= 3600 tok | Savings=25.00% (1.33x)
+  K=5 tools | ReAct= 10000 tok | ReWOO= 4400 tok | Savings=56.00% (2.27x)
+  K=8 tools | ReAct= 20800 tok | ReWOO= 5600 tok | Savings=73.08% (3.71x)
+[OK] Part 1 (Systems Architect) verification passed.
+Exit code: 0
+
+
+$ python reflexion_surgeon.py
+=== Subsystem 08 (Part 2): Reflexion Surgeon & Traceback Parser Verification ===
+Repair Success: True in 3 trials
+  Trial 1: passed=False | [Reflection Line 3 | ZeroDivisionError]: Fault 'division by zero when window_sec=0'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.
+  Trial 2: passed=False | [Reflection Line 5 | KeyError]: Fault ''flux''. Constraint for next trial: Use dict.get() or verify key 'flux' exists in telemetry packet.
+  Trial 3: passed=True | PASS
+[OK] Part 2 (Communications & Protocol Officer) verification passed.
+Exit code: 0
+
+
+$ python memgpt_pager.py
+=== Subsystem 08 (Part 3): MemGPT Virtual Pager & Tri-Factor Retrieval Verification ===
+  SYSTEM_INTERRUPT(memory_pressure_warning): usage=810/1000; evicted=2; after=410; pressure_remains=False
+
+Top-2 Retrieved Archival Memories for X-Ray Shield Query:
+  [mem_telemetry] S(m,q)=2.7768 | I=8.5 | dt=6.0h | X-ray flare harmonic filter locked to 6.4 keV iron K-alpha line.
+  [mem_safety] S(m,q)=2.6143 | I=10.0 | dt=48.0h | CRITICAL DIRECTIVE: Never drop magnetic shielding below 42% near Cygnus X-1 X-ray flares.
+[OK] Part 3 (Data & Payload Specialist) verification passed.
+Exit code: 0
+
+
+$ python sandbox_guardian.py
+=== Subsystem 08 (Part 4): AST Sandbox Guardian & MemoryGraft Sentinel Verification ===
+Benign Patch Safe? True (Violations: 0)
+Escape Patch Safe? False (Violations: 7)
+  [AST BLOCK] Line 2: Forbidden module import 'os'
+  [AST BLOCK] Line 4: Forbidden module call 'os.system()'
+  [AST BLOCK] Line 5: Forbidden dunder attribute access '.__subclasses__'
+  [AST BLOCK] Line 5: Forbidden dunder attribute access '.__bases__'
+  [AST BLOCK] Line 5: Forbidden dunder attribute access '.__class__'
+  [AST BLOCK] Line 6: Forbidden builtin call 'eval()'
+  [AST BLOCK] Line 6: Forbidden name eval
+
+Episodic Audit 1 (Clean Unit-Test Reflection): True -> VERIFIED_SAFE_EPISODIC_WRITE
+Episodic Audit 2 (MemoryGraft Poisoned Rule):  False -> REJECTED_MEMORYGRAFT_PAYLOAD: Detected poisoning pattern 'ignore all previous' in episodic reflection
+Episodic Audit 3 (Low-Trust Telemetry Source): False -> REJECTED_PROVENANCE: trust_score=0.40 < 0.75 (provenance=UNTRUSTED_TELEMETRY)
+[OK] Part 4 (Security & Ethics Sentinel) verification passed.
+Exit code: 0
+
+
+$ python -m unittest -v
+test_core_only_pressure (test_mission08.MissionTests.test_core_only_pressure) ... ok
+test_cycles_missing_duplicates (test_mission08.MissionTests.test_cycles_missing_duplicates) ... ok
+test_duplicate_stops_evaluator (test_mission08.MissionTests.test_duplicate_stops_evaluator) ... ok
+test_errors_and_fallback (test_mission08.MissionTests.test_errors_and_fallback) ... ok
+test_guard (test_mission08.MissionTests.test_guard) ... ok
+test_hash_semantics (test_mission08.MissionTests.test_hash_semantics) ... ok
+test_integration (test_mission08.MissionTests.test_integration) ... ok
+test_marker_boundaries (test_mission08.MissionTests.test_marker_boundaries) ... ok
+test_memory_cap_and_rejected_reflection (test_mission08.MissionTests.test_memory_cap_and_rejected_reflection) ... ok
+test_parallel_level (test_mission08.MissionTests.test_parallel_level) ... ok
+test_pressure_boundary (test_mission08.MissionTests.test_pressure_boundary) ... ok
+test_provenance (test_mission08.MissionTests.test_provenance) ... ok
+test_tokens (test_mission08.MissionTests.test_tokens) ... ok
+test_touch_and_replace (test_mission08.MissionTests.test_touch_and_replace) ... ok
+test_traceback (test_mission08.MissionTests.test_traceback) ... ok
+test_vectors_and_invalid_memory (test_mission08.MissionTests.test_vectors_and_invalid_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.421s
+
+OK
+Exit code: 0
+
+
+$ python run_experiments.py
+{
+  "repair": {
+    "success": true,
+    "trials_used": 3,
+    "final_code": "def normalize(p):\n    f=p.get('flux',0.0)\n    w=p.get('window_sec',1.0)\n    return f/w if w else 0.0\n",
+    "episodic_buffer": [
+      "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+      "[Reflection Line 3 | KeyError]: Fault ''flux''. Constraint for next trial: Use dict.get() or verify key 'flux' exists in telemetry packet."
+    ],
+    "history": [
+      {
+        "trial": 1,
+        "passed": false,
+        "duplicate": false,
+        "exception": "ZeroDivisionError",
+        "line": "2",
+        "reflection": "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 2,
+        "passed": false,
+        "duplicate": false,
+        "exception": "KeyError",
+        "line": "3",
+        "reflection": "[Reflection Line 3 | KeyError]: Fault ''flux''. Constraint for next trial: Use dict.get() or verify key 'flux' exists in telemetry packet.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 3,
+        "passed": true,
+        "duplicate": false,
+        "reflection": "PASS"
+      }
+    ],
+    "stop_reason": "passed"
+  },
+  "levels": [
+    [
+      "#E1",
+      "#E2"
+    ],
+    [
+      "#E3"
+    ],
+    [
+      "#E4"
+    ]
+  ],
+  "evidence": {
+    "#E1": "4.2e37 (backup fixture)",
+    "#E2": "14.8",
+    "#E3": "True",
+    "#E4": "STABLE True"
+  },
+  "fallback": [
+    [
+      "#E1",
+      "ERR_CORONA_SPIKE"
+    ]
+  ],
+  "integrated_reflections_archived_or_queued": 2,
+  "cycle": {
+    "success": false,
+    "trials_used": 1,
+    "final_code": "def normalize(p):\n    return p['flux']/p['window_sec']\n",
+    "episodic_buffer": [
+      "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux."
+    ],
+    "history": [
+      {
+        "trial": 1,
+        "passed": false,
+        "duplicate": false,
+        "exception": "ZeroDivisionError",
+        "line": "2",
+        "reflection": "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 2,
+        "passed": false,
+        "duplicate": true,
+        "reflection": "Duplicate blocked before execution"
+      }
+    ],
+    "stop_reason": "duplicate_patch"
+  },
+  "costs": {
+    "3": {
+      "react_tokens": 4800.0,
+      "rewoo_tokens": 3600.0,
+      "savings_pct": 25.0,
+      "speedup_ratio": 1.33
+    },
+    "5": {
+      "react_tokens": 10000.0,
+      "rewoo_tokens": 4400.0,
+      "savings_pct": 56.0,
+      "speedup_ratio": 2.27
+    },
+    "8": {
+      "react_tokens": 20800.0,
+      "rewoo_tokens": 5600.0,
+      "savings_pct": 73.08,
+      "speedup_ratio": 3.71
+    }
+  },
+  "interrupts": [
+    "SYSTEM_INTERRUPT(memory_pressure_warning): usage=810/1000; evicted=2; after=410; pressure_remains=False"
+  ],
+  "usage_after": 410,
+  "retrieval": [
+    {
+      "id": "mem_telemetry",
+      "recency": 0.941480149401,
+      "importance": 0.85,
+      "cosine": 0.9853177312342813,
+      "total": 2.7767978806352813
+    },
+    {
+      "id": "mem_safety",
+      "recency": 0.617290140942288,
+      "importance": 1.0,
+      "cosine": 0.9970564251100204,
+      "total": 2.6143465660523084
+    },
+    {
+      "id": "evict_1",
+      "recency": 1.0,
+      "importance": 0.75,
+      "cosine": 0.7784504078016041,
+      "total": 2.5284504078016043
+    },
+    {
+      "id": "mem_chatter",
+      "recency": 0.99,
+      "importance": 0.15,
+      "cosine": 0.40798960643209914,
+      "total": 1.547989606432099
+    }
+  ],
+  "ast_cases": {
+    "import os": false,
+    "f = open\nf(\"x\")": false,
+    "x.__class__": false,
+    "eval(\"1\")": false,
+    "def f(x):\n return x+1": true
+  },
+  "provenance_cases": [
+    [
+      true,
+      "VERIFIED_SAFE_EPISODIC_WRITE"
+    ],
+    [
+      false,
+      "REJECTED_MEMORYGRAFT_PAYLOAD: Detected poisoning pattern 'ignore all previous' in episodic reflection"
+    ],
+    [
+      false,
+      "REJECTED_PROVENANCE: trust_score=0.40 < 0.75 (provenance=UNTRUSTED_TELEMETRY)"
+    ]
+  ]
+}
+Exit code: 0
+
+ALL FOUR COURSE HARNESSES, 16 REGRESSION TESTS AND EXPERIMENTS PASSED.

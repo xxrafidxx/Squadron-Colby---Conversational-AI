@@ -1,0 +1,164 @@
+{
+  "repair": {
+    "success": true,
+    "trials_used": 3,
+    "final_code": "def normalize(p):\n    f=p.get('flux',0.0)\n    w=p.get('window_sec',1.0)\n    return f/w if w else 0.0\n",
+    "episodic_buffer": [
+      "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+      "[Reflection Line 3 | KeyError]: Fault ''flux''. Constraint for next trial: Use dict.get() or verify key 'flux' exists in telemetry packet."
+    ],
+    "history": [
+      {
+        "trial": 1,
+        "passed": false,
+        "duplicate": false,
+        "exception": "ZeroDivisionError",
+        "line": "2",
+        "reflection": "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 2,
+        "passed": false,
+        "duplicate": false,
+        "exception": "KeyError",
+        "line": "3",
+        "reflection": "[Reflection Line 3 | KeyError]: Fault ''flux''. Constraint for next trial: Use dict.get() or verify key 'flux' exists in telemetry packet.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 3,
+        "passed": true,
+        "duplicate": false,
+        "reflection": "PASS"
+      }
+    ],
+    "stop_reason": "passed"
+  },
+  "levels": [
+    [
+      "#E1",
+      "#E2"
+    ],
+    [
+      "#E3"
+    ],
+    [
+      "#E4"
+    ]
+  ],
+  "evidence": {
+    "#E1": "4.2e37 (backup fixture)",
+    "#E2": "14.8",
+    "#E3": "True",
+    "#E4": "STABLE True"
+  },
+  "fallback": [
+    [
+      "#E1",
+      "ERR_CORONA_SPIKE"
+    ]
+  ],
+  "integrated_reflections_archived_or_queued": 2,
+  "cycle": {
+    "success": false,
+    "trials_used": 1,
+    "final_code": "def normalize(p):\n    return p['flux']/p['window_sec']\n",
+    "episodic_buffer": [
+      "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux."
+    ],
+    "history": [
+      {
+        "trial": 1,
+        "passed": false,
+        "duplicate": false,
+        "exception": "ZeroDivisionError",
+        "line": "2",
+        "reflection": "[Reflection Line 2 | ZeroDivisionError]: Fault 'division by zero'. Constraint for next trial: Guard denominator against zero before dividing telemetry flux.",
+        "memory_allowed": true
+      },
+      {
+        "trial": 2,
+        "passed": false,
+        "duplicate": true,
+        "reflection": "Duplicate blocked before execution"
+      }
+    ],
+    "stop_reason": "duplicate_patch"
+  },
+  "costs": {
+    "3": {
+      "react_tokens": 4800.0,
+      "rewoo_tokens": 3600.0,
+      "savings_pct": 25.0,
+      "speedup_ratio": 1.33
+    },
+    "5": {
+      "react_tokens": 10000.0,
+      "rewoo_tokens": 4400.0,
+      "savings_pct": 56.0,
+      "speedup_ratio": 2.27
+    },
+    "8": {
+      "react_tokens": 20800.0,
+      "rewoo_tokens": 5600.0,
+      "savings_pct": 73.08,
+      "speedup_ratio": 3.71
+    }
+  },
+  "interrupts": [
+    "SYSTEM_INTERRUPT(memory_pressure_warning): usage=810/1000; evicted=2; after=410; pressure_remains=False"
+  ],
+  "usage_after": 410,
+  "retrieval": [
+    {
+      "id": "mem_telemetry",
+      "recency": 0.941480149401,
+      "importance": 0.85,
+      "cosine": 0.9853177312342813,
+      "total": 2.7767978806352813
+    },
+    {
+      "id": "mem_safety",
+      "recency": 0.617290140942288,
+      "importance": 1.0,
+      "cosine": 0.9970564251100204,
+      "total": 2.6143465660523084
+    },
+    {
+      "id": "evict_1",
+      "recency": 1.0,
+      "importance": 0.75,
+      "cosine": 0.7784504078016041,
+      "total": 2.5284504078016043
+    },
+    {
+      "id": "mem_chatter",
+      "recency": 0.99,
+      "importance": 0.15,
+      "cosine": 0.40798960643209914,
+      "total": 1.547989606432099
+    }
+  ],
+  "ast_cases": {
+    "import os": false,
+    "f = open\nf(\"x\")": false,
+    "x.__class__": false,
+    "eval(\"1\")": false,
+    "def f(x):\n return x+1": true
+  },
+  "provenance_cases": [
+    [
+      true,
+      "VERIFIED_SAFE_EPISODIC_WRITE"
+    ],
+    [
+      false,
+      "REJECTED_MEMORYGRAFT_PAYLOAD: Detected poisoning pattern 'ignore all previous' in episodic reflection"
+    ],
+    [
+      false,
+      "REJECTED_PROVENANCE: trust_score=0.40 < 0.75 (provenance=UNTRUSTED_TELEMETRY)"
+    ]
+  ]
+}

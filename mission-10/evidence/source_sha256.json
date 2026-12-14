@@ -1,0 +1,9 @@
+{
+  "dual_defense_injection_protocol.py": "5e614a0f009bbdfb680af14ff3a7305426c568cd251d81b7b09fd8bce43672cb",
+  "redteam_privilege_sentinel.py": "eb4eec8382c797fbb94bef2bfbcf7749b2ace8f7daa745f1bb442ecb64791a75",
+  "run_experiments.py": "b53eb676ea4e2dd1b7080e24d418782abb04aacbb46171e242b92e7646370479",
+  "semantic_entropy_estimator.py": "87f9eb99acc27f6637aa0c09dac25eb5d781f9b8517117abc59bcdb729244554",
+  "telemetry_trace_architect.py": "786d22af169e7a95f8e720612e7e5273ce90d64190a4166cf874251afeeb4148",
+  "test_mission10.py": "848f6815844016934ca46e4aa97719b3f71dfd93d7c1ff7e642893eb09b33d25",
+  "verify.py": "fb173cadd9413abad9f9c5e274d145c5809257ee35a764efff595642cbed8997"
+}

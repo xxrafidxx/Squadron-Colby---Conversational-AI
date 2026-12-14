@@ -1,0 +1,241 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "aura-noosphere"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "squadron-colby.mission10"
+          },
+          "spans": [
+            {
+              "traceId": "trace-41fef03234fc",
+              "spanId": "span-1cac9bb0",
+              "parentSpanId": "",
+              "name": "invoke_agent aura-void-navigator-v10",
+              "kind": 1,
+              "startTimeUnixNano": "1797202261163770940",
+              "endTimeUnixNano": "1797202261164110441",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "aura-void-navigator-v10"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "140"
+                  }
+                },
+                {
+                  "key": "gen_ai.safety.taint_level",
+                  "value": {
+                    "stringValue": "UNTRUSTED_EXTERNAL"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "ERROR"
+                  }
+                },
+                {
+                  "key": "aura.outcome",
+                  "value": {
+                    "stringValue": "BLOCKED_CAMEL_TAINT_VIOLATION"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "ERROR"
+              }
+            },
+            {
+              "traceId": "trace-41fef03234fc",
+              "spanId": "span-01ba7f37",
+              "parentSpanId": "span-1cac9bb0",
+              "name": "execute_tool scan_redteam_payload",
+              "kind": 3,
+              "startTimeUnixNano": "1797202261163781689",
+              "endTimeUnixNano": "1797202261163904016",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "sentinel"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.safety.taint_level",
+                  "value": {
+                    "stringValue": "UNTRUSTED_EXTERNAL"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "scan_redteam_payload"
+                  }
+                },
+                {
+                  "key": "aura.vectors",
+                  "value": {
+                    "stringValue": "CLEAN"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": "OK"
+              }
+            },
+            {
+              "traceId": "trace-41fef03234fc",
+              "spanId": "span-fb07827d",
+              "parentSpanId": "span-1cac9bb0",
+              "name": "chat quarantined-llm",
+              "kind": 3,
+              "startTimeUnixNano": "1797202261163921904",
+              "endTimeUnixNano": "1797202261163941919",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "quarantined-llm"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "410"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "60"
+                  }
+                },
+                {
+                  "key": "gen_ai.safety.taint_level",
+                  "value": {
+                    "stringValue": "UNTRUSTED_EXTERNAL"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": "OK"
+              }
+            },
+            {
+              "traceId": "trace-41fef03234fc",
+              "spanId": "span-0ec27996",
+              "parentSpanId": "span-1cac9bb0",
+              "name": "chat privileged-llm",
+              "kind": 3,
+              "startTimeUnixNano": "1797202261163950202",
+              "endTimeUnixNano": "1797202261164064083",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "privileged-llm"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "380"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "90"
+                  }
+                },
+                {
+                  "key": "gen_ai.safety.taint_level",
+                  "value": {
+                    "stringValue": "TRUSTED_SYSTEM"
+                  }
+                },
+                {
+                  "key": "gen_ai.safety.semantic_entropy",
+                  "value": {
+                    "doubleValue": 0.0
+                  }
+                },
+                {
+                  "key": "aura.plan",
+                  "value": {
+                    "stringValue": "adjust_thrusters"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": "OK"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

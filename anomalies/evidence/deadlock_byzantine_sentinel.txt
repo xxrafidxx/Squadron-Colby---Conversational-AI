@@ -1,0 +1,6 @@
+wait_graph: {'Cargo': ['Navigator'], 'Engineer': ['Medic'], 'Medic': ['Pilot'], 'Navigator': ['Cargo'], 'Pilot': ['Engineer'], 'Scout': ['Pilot']}
+Byzantine (report != lock table): ['Medic']
+{"escalate_to": "Supervisor", "event": "deadlock", "cycle": ["Cargo", "Navigator", "Cargo"], "preempted_edge": "Cargo -> Navigator", "victim_priority": 1, "released_requests": ["nav_core"], "action": "Cargo backs off and retries after Navigator releases"}
+{"escalate_to": "Supervisor", "event": "deadlock", "cycle": ["Engineer", "Medic", "Pilot", "Engineer"], "preempted_edge": "Medic -> Pilot", "victim_priority": 2, "released_requests": ["airlock"], "action": "Medic backs off and retries after Pilot releases"}
+
+RESULT: 2 deadlock cycles found by gray back-edge DFS; lowest-priority edge pre-empted in each; wait_graph now acyclic; 2 Supervisor escalations; Byzantine agent Medic flagged.

@@ -6,7 +6,7 @@ import sys
 here = pathlib.Path(__file__).parent
 (here / "evidence").mkdir(exist_ok=True)
 ok = True
-for f in sorted(here.glob("anomaly*.py")):
+for f in sorted([*here.glob("anomaly*.py"), here / "deadlock_byzantine_sentinel.py"]):
     r = subprocess.run([sys.executable, str(f)], capture_output=True, text=True)
     (here / "evidence" / f"{f.stem}.txt").write_text(r.stdout + r.stderr)
     last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]

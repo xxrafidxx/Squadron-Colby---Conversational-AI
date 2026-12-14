@@ -1,0 +1,9 @@
+Cypher DETECT -> [('LS-1', 'PR-2'), ('LS-1', 'PR-3'), ('LS-2', 'PR-1'), ('LS-3', 'PR-3')]
+Cypher RELINK -> ['NOTE-O2', 'NOTE-thrust']
+       metric   before    after
+        nodes       11       11
+        edges       18       22
+ bypass_edges        4        0
+      orphans        2        0
+   modularity    0.218    0.269
+RESULT: 4 LifeSupport-Propulsion bypass edges deleted and re-routed via Bridge_Gateway, 2 orphan notes relinked, modularity 0.218 -> 0.269.

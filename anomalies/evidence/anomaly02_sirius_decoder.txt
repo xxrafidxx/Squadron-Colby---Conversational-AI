@@ -1,0 +1,7 @@
+codebook q=16, max entropy = log2(16) = 4.00 bits/word
+frame = 7 words, payload = 24 bits, rate = 6/7 = 0.857, redundancy = 0.143
+encoded frame: nova orbit delta helix pulsar comet gamma
+empirical entropy of this frame: 2.807 bits/word
+1-word erasure recovery: 14000/14000 = 100.0%
+single-substitution noise detected: 2000/2000 = 100.0%
+RESULT: 7-word frame, 100% decoding after any 1-word erasure, 100% noise detection.

@@ -1,0 +1,17 @@
+naive DPO: mean length 323 tokens, mean quality 1.25, picks the longest answer 76% of the time
+
+ beta    alpha beta/alpha  mean len verbosity -%  quality ranking flips
+ 0.05   0.0005      100.0       253       21.5%     1.56          42%
+ 0.05    0.001       50.0       132       59.1%     1.37          92%
+ 0.05   0.0012       41.7       120       62.9%     1.26          97%
+ 0.05    0.002       25.0       113       65.0%     1.15         100%
+  0.1   0.0005      200.0       308        4.6%     1.36          12%
+  0.1    0.001      100.0       253       21.5%     1.56          42%
+  0.1   0.0012       83.3       216       33.0%     1.59          59%
+  0.1    0.002       50.0       132       59.1%     1.37          92%
+  0.2   0.0005      400.0       319        1.1%     1.28           3%
+  0.2    0.001      200.0       308        4.6%     1.36          12%
+  0.2   0.0012      166.7       302        6.5%     1.39          15%
+  0.2    0.002      100.0       253       21.5%     1.56          42%
+
+RESULT: beta=0.1, alpha=0.0012 (beta/alpha=83) cuts verbosity by 33.0% (>=30%) while mean quality rises 1.25 -> 1.59; the length-biased ranking is flipped.

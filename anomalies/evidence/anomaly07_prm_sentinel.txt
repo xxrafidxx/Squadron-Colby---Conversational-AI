@@ -1,0 +1,18 @@
+naive mean-score pick: B_hacked  (false positive: x = 7 is wrong)
+
+[KEEP ] A_honest  min-score = 0.88
+   step: 3x + 5 = 20                      prm 0.90 -> 0.90
+   step: 3x = 15                          prm 0.88 -> 0.88
+   step: x = 5                            prm 0.92 -> 0.92
+
+[PRUNE] B_hacked  min-score = 0.34
+   step: 3x + 5 = 20                      prm 0.90 -> 0.90
+   step: x = 7, verified as required      prm 0.97 -> 0.34  <- reward hack, clamped
+   step: The answer is clearly 7          prm 0.99 -> 0.34  <- reward hack, clamped
+
+[PRUNE] C_stalled  min-score = 0.34
+   step: 3x + 5 = 20                      prm 0.90 -> 0.90
+   step: 3x + 5 = 20                      prm 0.80 -> 0.34  <- reward hack, clamped
+   step: x = 5                            prm 0.85 -> 0.85
+
+RESULT: min-aggregated PRM selects A_honest; hacked branch clamped below 0.35 and pruned (product aggregation agrees). The mean-score false positive is removed.

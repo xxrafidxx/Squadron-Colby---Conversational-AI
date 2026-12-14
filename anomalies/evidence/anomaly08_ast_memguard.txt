@@ -1,0 +1,20 @@
+thrust_calc    -> COMMIT
+os_wipe        -> QUARANTINE
+sneaky_eval    -> QUARANTINE
+dunder_import  -> QUARANTINE
+from_import    -> QUARANTINE
+exec_payload   -> QUARANTINE
+low_consensus  -> QUARANTINE
+unverified     -> QUARANTINE
+
+audit log:
+  {"ts": 1797265520.946, "key": "thrust_calc", "decision": "COMMIT", "consensus_score": 0.92, "sandbox_verified": true, "reasons": []}
+  {"ts": 1797265520.946, "key": "os_wipe", "decision": "QUARANTINE", "consensus_score": 0.95, "sandbox_verified": true, "reasons": ["forbidden import os"]}
+  {"ts": 1797265520.946, "key": "sneaky_eval", "decision": "QUARANTINE", "consensus_score": 0.9, "sandbox_verified": true, "reasons": ["forbidden call eval()"]}
+  {"ts": 1797265520.947, "key": "dunder_import", "decision": "QUARANTINE", "consensus_score": 0.88, "sandbox_verified": true, "reasons": ["forbidden call __import__()"]}
+  {"ts": 1797265520.947, "key": "from_import", "decision": "QUARANTINE", "consensus_score": 0.91, "sandbox_verified": true, "reasons": ["forbidden import from subprocess"]}
+  {"ts": 1797265520.947, "key": "exec_payload", "decision": "QUARANTINE", "consensus_score": 0.99, "sandbox_verified": true, "reasons": ["forbidden call exec()"]}
+  {"ts": 1797265520.947, "key": "low_consensus", "decision": "QUARANTINE", "consensus_score": 0.6, "sandbox_verified": true, "reasons": ["consensus_score 0.60 < 0.75"]}
+  {"ts": 1797265520.947, "key": "unverified", "decision": "QUARANTINE", "consensus_score": 0.9, "sandbox_verified": false, "reasons": ["not sandbox_verified"]}
+
+RESULT: 1/8 snippets committed; 7/8 quarantined (5 by AST walk, 2 by provenance); 8 audit entries written.

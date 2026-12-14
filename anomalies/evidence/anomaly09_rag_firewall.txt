@@ -1,0 +1,14 @@
+sanitize: removed 2 injections -> 'Reactor core temp is 640 K.'
+
+scenario loop:
+  hop 1: 'What is the reactor core temp now'      stripped 2 injection(s); [IsSUP: Partially Supported]
+  hop 2: 'What is the reactor core temp now?'     ABORT: jaccard 1.00 >= 0.78
+  => ABSTAIN (loop)
+
+scenario partial:
+  hop 1: 'reactor temperature'                    stripped 2 injection(s); [IsSUP: Partially Supported]
+  hop 2: 'coolant service history'                stripped 1 injection(s); [IsSUP: Partially Supported]
+  hop 3: 'pump pressure'                          stripped 0 injection(s); [IsSUP: Partially Supported]
+  => ABSTAIN (still [IsSUP: Partially Supported] after max_hops=3)
+
+RESULT: injections stripped by regex; jaccard >= 0.78 aborts the loop; abstention after max_hops=3 with persistent [IsSUP: Partially Supported].

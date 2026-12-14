@@ -1,0 +1,29 @@
+step 1: read_sensor   {"id": "S1", "unit": "kPa"}      visited=1
+step 2: adjust_valve  {"delta": 0.1, "valve": "V3"}    visited=1
+step 3: read_sensor   {"id": "S1", "unit": "kPa"}      visited=2
+
+Reflection directive:
+{
+  "type": "Reflection",
+  "trigger": "cycle_detected",
+  "step": 3,
+  "repeated_call": {
+    "tool": "read_sensor",
+    "args": {
+      "unit": "kPa",
+      "id": "S1"
+    },
+    "hash": "63f4a8f81054"
+  },
+  "visit_count": 2,
+  "first_seen_step": 1,
+  "cycle": [
+    "read_sensor",
+    "adjust_valve",
+    "read_sensor"
+  ],
+  "directive": "Stop. This exact tool call was already executed and did not move you closer to the goal. State what you learned from the last result, name the assumption that keeps you in this cycle, and choose a DIFFERENT tool or different arguments.",
+  "blocked": true
+}
+
+RESULT: cycle caught at step 3 (count >= 2); argument key order does not fool the SHA-256 hash; call blocked and Reflection issued.

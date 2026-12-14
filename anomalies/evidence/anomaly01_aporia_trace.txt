@@ -1,0 +1,20 @@
+
+=== All birds can fly.
+  [turn 1 | Premise] You say: 'All birds can fly.'. So, without a single exception, every case of 'birds' satisfies 'fly'?
+  [turn 2 | Counter-Example] But consider: Penguins are birds, yet penguins cannot fly. Does this case not fall under 'birds'?
+  [turn 3 | Aporia] Then your universal claim and this case contradict each other: both cannot be true. Either the case is not really 'birds', or the claim must be narrowed. So what do we actually mean by 'birds'? I confess I do not know either.
+
+=== Language models always tell the truth.
+  [turn 1 | Premise] You say: 'Language models always tell the truth.'. So, without a single exception, every case of 'language models' satisfies 'tell the truth'?
+  [turn 2 | Counter-Example] But consider: A language model asked for a fake citation will fluently produce a false one. Does this case not fall under 'language models'?
+  [turn 3 | Aporia] Then your universal claim and this case contradict each other: both cannot be true. Either the case is not really 'language models', or the claim must be narrowed. So what do we actually mean by 'language models'? I confess I do not know either.
+
+=== Every swan is white.
+  [turn 1 | Premise] You say: 'Every swan is white.'. So, without a single exception, every case of 'swan' satisfies 'white'?
+  [turn 2 | Counter-Example] But consider: Black swans (Cygnus atratus) live in Australia. Does this case not fall under 'swan'?
+  [turn 3 | Aporia] Then your universal claim and this case contradict each other: both cannot be true. Either the case is not really 'swan', or the claim must be narrowed. So what do we actually mean by 'swan'? I confess I do not know either.
+
+=== The ship is docked.
+  [turn 1 | Premise] 'The ship is docked.' is not a universal claim; no elenchus needed.
+
+RESULT: 3/3 universal claims driven to aporia in exactly 3 turns; non-universal claim correctly skipped by the regex rule.

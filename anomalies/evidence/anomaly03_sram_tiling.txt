@@ -1,0 +1,6 @@
+ seq_len   standard HBM    tiled HBM  reduction  max |diff|
+     512      1,179,648      327,680      3.60x     5.6e-16
+    1024      4,456,448    1,179,648      3.78x     2.4e-16
+    2048     17,301,504    4,456,448      3.88x     2.2e-16
+    4096     68,157,440   17,301,504      3.94x     2.8e-16
+RESULT: exact attention output; >=3x fewer HBM reads/writes for every seq_len >= 1024.
